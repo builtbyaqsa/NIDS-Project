@@ -1,3 +1,4 @@
+import argparse
 import time
 import numpy as np
 import pandas as pd
@@ -17,7 +18,7 @@ from sklearn.tree import DecisionTreeClassifier
 FEATURE_COLS = ["duration", "protocol_type", "service", "src_bytes", "dst_bytes"]
 
 
-def load_or_build_dataset(csv_path: str = "data/raw/sample_traffic.csv"):
+def load_or_build_dataset(csv_path: str = "data/processed/benchmark_traffic.csv"):
     df = pd.read_csv(csv_path)
     missing = [col for col in FEATURE_COLS if col not in df.columns]
     if missing:
@@ -32,7 +33,6 @@ def load_or_build_dataset(csv_path: str = "data/raw/sample_traffic.csv"):
         else:
             y = (~y_raw.astype(str).str.lower().str.contains("normal")).astype(int)
     else:
-        # Fallback synthetic target if sample CSV has no label column
         rng = np.random.default_rng(42)
         score = (X["src_bytes"] > X["src_bytes"].median()).astype(int) + (
             X["dst_bytes"] > X["dst_bytes"].median()
@@ -43,8 +43,8 @@ def load_or_build_dataset(csv_path: str = "data/raw/sample_traffic.csv"):
     return X, y
 
 
-def evaluate_all_models():
-    X, y = load_or_build_dataset()
+def evaluate_all_models(csv_path: str = "data/processed/benchmark_traffic.csv"):
+    X, y = load_or_build_dataset(csv_path)
 
     stratify_arg = y if y.value_counts().min() >= 2 else None
     X_train, X_test, y_train, y_test = train_test_split(
@@ -78,7 +78,7 @@ def evaluate_all_models():
         ),
     }
 
-    print(f"\nDataset rows: {len(X)} | Train: {len(X_train)} | Test: {len(X_test)}")
+    print(f"\nFile: {csv_path} | Rows: {len(X)} | Train: {len(X_train)} | Test: {len(X_test)}")
     print("-" * 92)
     print(
         f"{'Model':<22} {'Acc':<8} {'Prec':<8} {'Rec':<8} {'F1':<8} {'FPR':<8} {'Inf(ms)':<10}"
@@ -103,7 +103,15 @@ def evaluate_all_models():
         print(
             f"{name:<22} {acc:<8.4f} {prec:<8.4f} {rec:<8.4f} {f1:<8.4f} {fpr:<8.4f} {elapsed_ms:<10.3f}"
         )
+        print(f"   Confusion Matrix [TN={tn}, FP={fp}, FN={fn}, TP={tp}]")
 
 
 if __name__ == "__main__":
-    evaluate_all_models()
+    parser = argparse.ArgumentParser(description="Evaluate NIDS classification models.")
+    parser.add_argument(
+        "--csv",
+        default="data/processed/benchmark_traffic.csv",
+        help="Path to input CSV dataset",
+    )
+    args = parser.parse_args()
+    evaluate_all_models(args.csv)
