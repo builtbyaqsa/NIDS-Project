@@ -1,13 +1,13 @@
 # Controlled Scenarios & Research Results Template
 
 ## 1. Controlled Evaluation Scenarios
-| Scenario ID | Scenario Name | Input Source | Expected Behavior | Logged Output |
+| Scenario ID | Scenario Name | Input Source | Observed / Expected Behavior | Logged / Evaluated Output |
 | :--- | :--- | :--- | :--- | :--- |
-| S1 | Normal Traffic | Single Packet / CSV | Low risk, Normal class | SQLite row + XAI top factors |
-| S2 | Known Attack | Single Packet / CSV | Elevated risk, Attack class | SQLite row + Recommended action |
-| S3 | Batch Traffic Mix | `data/raw/sample_traffic.csv` | Per-row predictions + chart | `nids_batch_results.csv` |
-| S4 | Live Stream Burst | Live Threat Simulation | Continuous streaming & logging | SQLite telemetry entries |
-| S5 | Unusual / Novel Flow | Edge-case feature values | Risk + XAI + Anomaly inspection | Audit CSV + `.md` Incident Report |
+| S1 | Normal Traffic | Benchmark Test Split (`300` flows) | Low risk, Normal class | `Low` tier, score `0` (sample normal flow) |
+| S2 | Known Attack | Benchmark Test Split (`300` flows) | Elevated risk, Attack class | `Critical` tier, score `84` (sample known attack flow) |
+| S3 | Batch Traffic Mix | `data/processed/benchmark_traffic.csv` | Per-row predictions & risk scoring | `300` test rows evaluated (`150` Low, `3` High, `147` Critical) |
+| S4 | High/Crit Burst | Benchmark Test Split (`300` flows) | High/Critical threat surge detection | `150/300` flows classified as `High` or `Critical` |
+| S5 | Unusual / Novel Flow | Anomaly-flagged flows (`IsolationForest`) | Risk + Anomaly inspection | `Critical` tier, score `100` (top anomalous flow) |
 
 ## 2. Cross-Validation & Anomaly Detection Observations (`src/evaluate_anomaly.py`)
 ### A. Benchmark Run (`data/processed/benchmark_traffic.csv` — `1,000` rows)
@@ -21,6 +21,10 @@
 
 ## 3. Summary Tables & Figures Checklist
 - **Table 1:** Model comparison (`tuned_model.pkl` baseline vs candidate models — recorded in `docs/model_evaluation_plan.md`)
-- **Table 2:** Risk-tier distribution (`Low`, `Medium`, `High`, `Critical`) and recommended SOC responses
-- **Table 3:** Known vs anomalous traffic observations (`IsolationForest` scores + `S1–S5` scenarios)
+- **Table 2 — Risk-Tier Distribution (`300` Benchmark Test Flows):**
+  - **Low:** `150` flows (`avg_score: 1.3`) — `Allow traffic & record normal telemetry`
+  - **Medium:** `0` flows on current benchmark test split — `Monitor flow & log XAI top features for review`
+  - **High:** `3` flows (`avg_score: 74.7`) — `Rate-limit / inspect flow & alert SOC analyst`
+  - **Critical:** `147` flows (`avg_score: 93.0`) — `Isolate host / block source & escalate to SOC Tier-2`
+- **Table 3:** Known vs anomalous traffic observations (`IsolationForest` scores + `S1–S5` scenarios recorded above)
 - **Figures:** Confusion matrix, attack/risk distributions, XAI factor view, system architecture, and Streamlit dashboard screenshots
