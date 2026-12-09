@@ -1,29 +1,41 @@
-# Network Intrusion Detection System (NIDS)
+# ML-Based Intelligent Network Intrusion Detection & Risk Analysis System
 
-AI-powered Network Intrusion Detection System built with Python, Streamlit, Scikit-learn, and SQLite for real-time threat detection, risk scoring, Explainable AI (XAI) insights, and SOC audit reporting.
+An interactive, research-driven **Security Operations Center (SOC) Web Dashboard** and modular Python pipeline for network intrusion detection, unsupervised anomaly flagging, risk scoring (`0–100`), explainable AI (XAI) feature influence, SOC response recommendations, and SQLite telemetry logging.
 
-## Features
-- **Single Packet Analysis:** Interactive packet parameter inspection with threat status, confidence score, risk level, recommended SOC action, and XAI feature importance.
-- **Batch CSV Upload Analytics:** Bulk network log evaluation with summary metrics, threat distribution chart, empty-file guard, and downloadable CSV results.
-- **Live Threat Simulation:** Automated simulated packet stream logging alerts directly into SQLite.
-- **Telemetry & Audit Logs:** Persistent SQLite logging (`logs/nids_telemetry.db`), prediction filtering, log refresh/clear controls, CSV log export, and downloadable Markdown incident reports (`.md`).
+---
 
-## Project Structure
+## 1. Problem Statement & Research Gap
+Conventional machine learning intrusion detection systems (IDS) often stop at binary or multi-class packet/flow classification without prioritizing alerts by operational risk, explaining why a flow was flagged, or separating known attack patterns from unusual/unseen traffic behavior.
+
+This project addresses that gap by combining:
+- **Supervised ML classification** for known traffic patterns
+- **Unsupervised anomaly detection (`IsolationForest`)** for out-of-distribution / unusual flows
+- **Tiered risk scoring (`Low`, `Medium`, `High`, `Critical`)** mapped to actionable SOC responses
+- **Feature-level XAI contributions** for analyst interpretability
+- **Persistent SQLite telemetry & exportable reports** for auditability
+
+---
+
+## 2. System Architecture & Pipeline
 ```text
-NIDS-Project/
-├── app.py
-├── run_pipeline.py
-├── requirements.txt
-├── src/
-│   ├── __init__.py
-│   ├── database.py
-│   ├── model_loader.py
-│   ├── preprocessing.py
-│   ├── risk_engine.py
-│   ├── train_model.py
-│   └── xai_explainer.py
-├── data/
-│   ├── raw/
-│   └── processed/
-│       └── tuned_model.pkl
-└── logs/
+Network Traffic / CSV Batch
+        │
+        ▼
+Preprocessing & Feature Validation
+        │
+        ├──▶ Supervised ML Classifier ──▶ Attack Probability
+        │
+        └──▶ IsolationForest ─────────▶ Anomaly Flag & Score
+                      │
+                      ▼
+             Risk Engine (0–100)
+          (Low / Medium / High / Critical)
+                      │
+        ┌─────────────┴─────────────┐
+        ▼                           ▼
+  XAI Explainer           SOC Response Action
+(Feature Influence)     (Monitor / Investigate /
+        │                Escalate / Contain)
+        └─────────────┬─────────────┘
+                      ▼
+       SQLite Telemetry & SOC Dashboard
