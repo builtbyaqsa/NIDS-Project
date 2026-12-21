@@ -53,52 +53,99 @@ def inject_soc_theme():
         """
         <style>
         .stApp {
-            background-color: #070d19;
-            color: #e6edf7;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        [data-testid="stHeader"] {
+            background-color: #0b1120 !important;
+            border-bottom: 1px solid #1e293b;
         }
         [data-testid="stSidebar"] {
-            background-color: #0c1526;
-            border-right: 1px solid #1c2b45;
+            background-color: #0f172a;
+            border-right: 1px solid #1e293b;
+        }
+        [data-testid="stSidebar"] .stCaption,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] label {
+            color: #cbd5e1 !important;
         }
         .soc-header {
-            background: linear-gradient(90deg, #0d192e 0%, #11223d 100%);
-            border: 1px solid #203556;
+            background: linear-gradient(135deg, #0f172a 0%, #162544 100%);
+            border: 1px solid #2b436e;
             border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 16px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
         }
         .soc-title {
-            font-size: 1.4rem;
+            font-size: 1.42rem;
             font-weight: 700;
-            color: #f4f8ff;
+            color: #f8fafc;
             margin: 0;
         }
         .soc-sub {
-            font-size: 0.88rem;
-            color: #93a7c4;
-            margin-top: 4px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 5px;
         }
         .soc-badge {
             display: inline-block;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-size: 0.78rem;
-            font-weight: 600;
-            background-color: rgba(16, 185, 129, 0.14);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-weight: 700;
+            background-color: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.45);
         }
-        .soc-card {
-            background-color: #0e182b;
-            border: 1px solid #1d2e4a;
+        [data-testid="stMetric"] {
+            background-color: #111b2e;
+            border: 1px solid #243654;
             border-radius: 10px;
             padding: 14px 16px;
-            margin-bottom: 12px;
         }
-        .tier-critical { color: #ff6b6b; font-weight: 700; }
-        .tier-high { color: #ffa94d; font-weight: 700; }
-        .tier-medium { color: #ffd43b; font-weight: 700; }
-        .tier-low { color: #51cf66; font-weight: 700; }
+        [data-testid="stMetricLabel"] {
+            color: #94a3b8 !important;
+            font-weight: 600;
+        }
+        [data-testid="stMetricValue"] {
+            color: #f8fafc !important;
+            font-weight: 700;
+        }
+        .soc-card {
+            background-color: #111b2e;
+            border: 1px solid #2b436e;
+            border-left: 4px solid #38bdf8;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+        }
+        .stButton > button {
+            background-color: #0284c7;
+            color: #ffffff;
+            border: 1px solid #38bdf8;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .stButton > button:hover {
+            background-color: #0369a1;
+            color: #ffffff;
+        }
+        .stButton > button:disabled {
+            background-color: #1e293b !important;
+            color: #94a3b8 !important;
+            border-color: #334155 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] {
+            background-color: #111b2e !important;
+            border: 1px dashed #3b5987 !important;
+            color: #e2e8f0 !important;
+        }
+        .tier-critical { color: #f87171; font-weight: 700; }
+        .tier-high { color: #fb923c; font-weight: 700; }
+        .tier-medium { color: #facc15; font-weight: 700; }
+        .tier-low { color: #4ade80; font-weight: 700; }
         </style>
         """,
         unsafe_allow_html=True,
